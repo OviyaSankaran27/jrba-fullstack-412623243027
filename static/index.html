@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadukalam Sports Arena – Court Booking</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Aadukalam Sports Arena</h1>
+      <nav class="top-nav" aria-label="Sections"><a href="#account-section">Account</a><a href="#book-section">Book a court</a><a href="#bookings-section">My bookings</a><a href="#staff-section">Staff</a></nav>
+      <p class="subtitle">Football turfs, badminton courts and a cricket net in Salem. Open 6 AM to 10 PM.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="account-section" class="card" aria-labelledby="account-heading">
+      <h2 id="account-heading">Your account</h2>
+      <div id="auth-status" class="auth-status" hidden>
+        <p id="user-info"></p>
+        <button id="logout-btn" type="button" class="btn btn-primary">Log out</button>
+      </div>
+
+      <div id="auth-forms" class="auth-grid">
+        <form id="login-form" class="auth-form">
+          <h3>Log in</h3>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Log in</button>
+        </form>
+
+        <form id="register-form" class="auth-form">
+          <h3>Register</h3>
+          <div class="field">
+            <label for="reg-name">Name</label>
+            <input id="reg-name" type="text" minlength="2" maxlength="60" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" minlength="8" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="btn btn-secondary">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="book-section" class="card" aria-labelledby="book-heading">
+      <h2 id="book-heading">Book a court</h2>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="court-select">Court</label>
+          <select id="court-select"></select>
+        </div>
+        <div class="field">
+          <label for="date-input">Date</label>
+          <input id="date-input" type="date" />
+        </div>
+        <div class="field">
+          <label for="hours-select">Hours</label>
+          <select id="hours-select">
+            <option value="1">1 hour</option>
+            <option value="2">2 hours</option>
+            <option value="3">3 hours</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="slots" class="slots-grid" aria-label="Hourly slots"></div>
+      <p id="quote" class="quote-line">Select an available slot to see the price quote.</p>
+      <button id="book-btn" type="button" class="btn btn-primary">Book selected slot</button>
+    </section>
+
+    <section id="bookings-section" class="card" aria-labelledby="bookings-heading">
+      <h2 id="bookings-heading">My bookings</h2>
+      <ul id="my-bookings" class="bookings-list"></ul>
+    </section>
+
+    <section id="staff-section" class="card" aria-labelledby="staff-heading" hidden>
+      <div class="staff-header">
+        <h2 id="staff-heading">Staff schedule – all customer bookings</h2>
+        <div class="field staff-filter-field">
+          <label for="staff-scope">View</label>
+          <select id="staff-scope">
+            <option value="all">All dates (booked &amp; cancelled)</option>
+            <option value="booked">Booked only (all dates)</option>
+            <option value="cancelled">Cancelled only (all dates)</option>
+            <option value="date">Selected date only</option>
+          </select>
+        </div>
+      </div>
+      <p id="staff-date-label" class="staff-date-label"></p>
+      <div id="staff-booked-group">
+        <h3 class="staff-subheading">Currently booked</h3>
+        <ul id="staff-booked-list" class="bookings-list"></ul>
+      </div>
+      <div id="staff-cancelled-group">
+        <h3 class="staff-subheading">Cancelled after booking</h3>
+        <ul id="staff-cancelled-list" class="bookings-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/quote.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
