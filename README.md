@@ -1,6 +1,6 @@
 # Aadukalam Sports Arena – Court Booking App
 
-Live app: `https://<your-app>.onrender.com` *(replace with your deployed Render URL after pushing to GitHub and deploying)*
+Live app: Live app: https://jrba-fullstack-412623243027.onrender.com
 
 Full-stack court booking application built with **Flask**, **SQLite (`sqlite3`)**, and **plain HTML/CSS/JavaScript**.
 
