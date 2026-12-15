@@ -9,12 +9,10 @@ PEAK_MULTIPLIER = 1.25  # peak hours cost 25% more
 WEEKEND_EXTRA = 100     # Rs 100 extra for every hour on Saturday and Sunday
 GST_PERCENT = 18        # GST on the subtotal, rounded to the nearest rupee (.5 goes up)
 
-
 def is_peak(hour):
     """Return True if the slot that starts at this hour is a peak-hour slot."""
+    # T3: Include 6 PM in peak-hour pricing.
     return hour >= PEAK_FROM
-
-
 def is_weekend(play_date):
     """Return True if play_date (YYYY-MM-DD) is a Saturday or Sunday."""
     return date.fromisoformat(play_date).weekday() >= 5
