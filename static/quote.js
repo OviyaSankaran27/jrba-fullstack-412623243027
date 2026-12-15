@@ -1,6 +1,10 @@
+```javascript
 function todayISO(now) {
   now = now || new Date();
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+  // T6: Use Indian Standard Time instead of UTC.
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata"
+  }).format(now);
 }
 
 function slotLabel(hour) {
@@ -11,25 +15,40 @@ function slotLabel(hour) {
 }
 
 function formatRupees(amount) {
-  
   return "₹" + Number(amount).toLocaleString("en-IN");
 }
 
 function buildQuoteUrl(courtId, playDate, startHour, hours) {
-  
+  // T1: Use start_hour to match the backend API parameter.
   const params = new URLSearchParams({
-    court_id: courtId, date: playDate, start_hour: startHour, hours: hours
+    court_id: courtId,
+    date: playDate,
+    start_hour: startHour,
+    hours: hours
   });
+
   return "/api/quote?" + params.toString();
 }
 
 function quoteSummary(quote) {
+  // T2: Read the total from the correct API response property.
+  const label = quote.lines.length === 1
+    ? "1 hour"
+    : quote.lines.length + " hours";
 
-  const label = quote.lines.length === 1 ? "1 hour" : quote.lines.length + " hours";
-  return label + ": " + formatRupees(quote.subtotal) + " + GST " + formatRupees(quote.gst) +
+  return label + ": " +
+    formatRupees(quote.subtotal) +
+    " + GST " + formatRupees(quote.gst) +
     " = " + formatRupees(quote.total);
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { todayISO, slotLabel, formatRupees, buildQuoteUrl, quoteSummary };
+  module.exports = {
+    todayISO,
+    slotLabel,
+    formatRupees,
+    buildQuoteUrl,
+    quoteSummary
+  };
 }
+```
